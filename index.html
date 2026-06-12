@@ -3,381 +3,591 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>个人主页</title>
+    <title>A 股技术面选股雷达</title>
     <style>
         :root {
-            --bg: #0a0e17;
-            --surface: #111827;
-            --border: #1e293b;
-            --primary: #38bdf8;
-            --primary-dim: #0c4a6e;
-            --accent: #818cf8;
-            --text: #e2e8f0;
-            --text-dim: #94a3b8;
-            --glow: 0 0 20px rgba(56, 189, 248, 0.15);
+            --bg: #0d1117;
+            --surface: #161b22;
+            --border: #30363d;
+            --primary: #58a6ff;
+            --primary-dim: #1f2937;
+            --green: #3fb950;
+            --red: #f85149;
+            --orange: #d2991d;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --text-muted: #6e7681;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
+            line-height: 1.6;
             background-image:
-                radial-gradient(ellipse at 20% 20%, rgba(56, 189, 248, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(129, 140, 248, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 50% 0%, rgba(88, 166, 255, 0.04) 0%, transparent 70%);
         }
 
+        /* ===== Header ===== */
+        .header {
+            text-align: center;
+            padding: 40px 24px 32px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-top: 6px;
+        }
+
+        /* ===== Container ===== */
         .container {
             width: 100%;
-            max-width: 720px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
             display: flex;
             flex-direction: column;
             gap: 24px;
         }
 
-        /* ---- 顶部 Header ---- */
-        .header {
-            text-align: center;
-            padding: 8px 0;
-        }
-
-        .avatar {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            border: 2px solid var(--border);
-            background: var(--surface);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 16px;
-            font-size: 36px;
-            color: var(--primary);
-            box-shadow: var(--glow);
-        }
-
-        .name {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .tagline {
-            font-size: 14px;
-            color: var(--text-dim);
-            margin-top: 4px;
-            letter-spacing: 1px;
-        }
-
-        /* ---- Card 通用 ---- */
+        /* ===== Card ===== */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 28px 32px;
+            padding: 24px 28px;
         }
 
         .card-title {
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 600;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .card-title::before {
             content: '';
             display: inline-block;
             width: 4px;
-            height: 14px;
+            height: 18px;
             background: var(--primary);
             border-radius: 2px;
         }
 
-        /* ---- 自我介绍 ---- */
-        .intro p {
-            font-size: 15px;
-            line-height: 1.8;
-            color: var(--text-dim);
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 18px;
-        }
-
-        .skill-tags span {
-            font-size: 12px;
-            padding: 4px 12px;
-            border-radius: 20px;
-            background: var(--primary-dim);
-            color: var(--primary);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
-        }
-
-        /* ---- 联系方式 & QR ---- */
-        .contact-grid {
+        /* ===== Criteria Bar ===== */
+        .criteria-grid {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 32px;
-            align-items: center;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
         }
 
-        .contact-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .contact-item {
+        .criteria-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 14px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 13px;
             color: var(--text-dim);
         }
 
-        .contact-item .icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: var(--primary-dim);
+        .criteria-item .icon { font-size: 20px; }
+
+        .criteria-item strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ===== Input Section ===== */
+        .input-row {
             display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .input-row textarea {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 14px;
+            padding: 14px 16px;
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.8;
+            transition: border-color 0.2s;
+        }
+
+        .input-row textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+        }
+
+        .input-row textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-scan {
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 6px;
+            padding: 0 32px;
+            background: linear-gradient(135deg, #238636, #2ea043);
+            border: 1px solid #3fb95044;
+            border-radius: 8px;
+            color: #fff;
             font-size: 16px;
-            flex-shrink: 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            font-family: inherit;
         }
 
-        .contact-item a {
+        .btn-scan:hover {
+            background: linear-gradient(135deg, #2ea043, #3fb950);
+            box-shadow: 0 4px 16px rgba(63, 185, 80, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .btn-scan:active {
+            transform: translateY(0);
+        }
+
+        .btn-scan:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-shortcut {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .hint code {
+            background: var(--primary-dim);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
             color: var(--primary);
-            text-decoration: none;
         }
 
-        .contact-item a:hover {
-            text-decoration: underline;
+        /* ===== Stats Row ===== */
+        .stats-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
-        .qr-box {
+        .stat {
+            flex: 1;
+            min-width: 120px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
             text-align: center;
         }
 
-        .qr-placeholder {
-            width: 120px;
-            height: 120px;
-            background: #fff;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
+        .stat .value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
         }
 
-        /* QR 占位图案 */
-        .qr-pattern {
-            width: 100%;
-            height: 100%;
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            grid-template-rows: repeat(7, 1fr);
-            gap: 2px;
-            padding: 8px;
-        }
+        .stat .value.passed { color: var(--green); }
+        .stat .value.total { color: var(--primary); }
+        .stat .value.errors { color: var(--red); }
 
-        .qr-pattern .dot {
-            background: #0a0e17;
-            border-radius: 1px;
-        }
-
-        .qr-label {
-            font-size: 11px;
+        .stat .label {
+            font-size: 12px;
             color: var(--text-dim);
-            margin-top: 8px;
-            letter-spacing: 0.5px;
+            margin-top: 4px;
         }
 
-        /* ---- Footer ---- */
+        /* ===== Results Table ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 800px;
+        }
+
+        thead th {
+            background: var(--bg);
+            padding: 12px 16px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        thead th:first-child { text-align: left; }
+
+        tbody td {
+            padding: 12px 16px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 13px;
+        }
+
+        tbody td:first-child {
+            text-align: left;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        tbody tr:hover { background: rgba(88, 166, 255, 0.04); }
+
+        .positive { color: var(--red); }
+        .negative { color: var(--green); }
+
+        .code-cell {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .name-cell {
+            color: var(--text-dim);
+            font-family: inherit !important;
+        }
+
+        /* ===== Errors ===== */
+        .error-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .error-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(248, 81, 73, 0.06);
+            border: 1px solid rgba(248, 81, 73, 0.15);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .error-item .err-code {
+            font-weight: 600;
+            color: var(--red);
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        .error-item .err-reason {
+            color: var(--text-dim);
+        }
+
+        /* ===== Empty State ===== */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-dim);
+        }
+
+        .empty-state .icon { font-size: 48px; margin-bottom: 12px; display: block; }
+        .empty-state p { font-size: 15px; }
+
+        /* ===== Spinner ===== */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Footer ===== */
         .footer {
             text-align: center;
             font-size: 12px;
-            color: var(--text-dim);
-            opacity: 0.5;
+            color: var(--text-muted);
+            padding: 24px;
+            opacity: 0.6;
         }
 
-        /* ---- 响应式 ---- */
-        @media (max-width: 480px) {
-            .contact-grid {
-                grid-template-columns: 1fr;
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .input-row {
+                flex-direction: column;
             }
-            .qr-box {
-                display: flex;
-                align-items: center;
-                gap: 16px;
+
+            .btn-scan {
+                flex-direction: row;
+                padding: 14px 24px;
             }
+
+            .header h1 { font-size: 22px; }
+            .container { padding: 16px; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Header -->
+    <div class="header">
+        <span class="header-icon">📡</span>
+        <h1>A 股技术面选股雷达</h1>
+        <p class="subtitle">基于均线多头排列 + 放量突破的短线选股工具</p>
+    </div>
+
     <div class="container">
 
-        <!-- Header -->
-        <div class="header">
-            <div class="avatar">&lt;/&gt;</div>
-            <div class="name">张三</div>
-            <div class="tagline">FRONTEND ENGINEER</div>
-        </div>
-
-        <!-- 自我介绍 -->
-        <div class="card intro">
-            <div class="card-title">About Me</div>
-            <p>
-                你好，我是一名拥有 5 年经验的前端工程师，目前专注于 React / TypeScript 生态。
-                热爱构建高性能、优雅的用户界面，相信好产品源于对细节的打磨。
-                工作中我注重代码质量与工程效率，常在组件化设计与性能优化之间寻找平衡。
-            </p>
-            <div class="skill-tags">
-                <span>React</span>
-                <span>TypeScript</span>
-                <span>Vue.js</span>
-                <span>Next.js</span>
-                <span>Tailwind CSS</span>
-                <span>Node.js</span>
-                <span>Git</span>
-                <span>Figma</span>
-            </div>
-        </div>
-
-        <!-- 联系方式 + 二维码 -->
+        <!-- 筛选条件 -->
         <div class="card">
-            <div class="card-title">Contact</div>
-            <div class="contact-grid">
-                <ul class="contact-list">
-                    <li class="contact-item">
-                        <span class="icon">📧</span>
-                        <span>zhangsan@example.com</span>
-                    </li>
-                    <li class="contact-item">
-                        <span class="icon">💻</span>
-                        <a href="https://github.com">github.com/zhangsan</a>
-                    </li>
-                    <li class="contact-item">
-                        <span class="icon">📱</span>
-                        <span>138-0000-0000</span>
-                    </li>
-                    <li class="contact-item">
-                        <span class="icon">📍</span>
-                        <span>中国 · 北京</span>
-                    </li>
-                </ul>
-
-                <div class="qr-box">
-                    <!-- 简化的 SVG 二维码占位 -->
-                    <svg class="qr-placeholder" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                        <!-- 定位图案 -->
-                        <rect x="4" y="4" width="32" height="32" rx="2" fill="#0a0e17"/>
-                        <rect x="8" y="8" width="24" height="24" rx="2" fill="white"/>
-                        <rect x="16" y="16" width="8" height="8" rx="1" fill="#0a0e17"/>
-
-                        <rect x="84" y="4" width="32" height="32" rx="2" fill="#0a0e17"/>
-                        <rect x="88" y="8" width="24" height="24" rx="2" fill="white"/>
-                        <rect x="96" y="16" width="8" height="8" rx="1" fill="#0a0e17"/>
-
-                        <rect x="4" y="84" width="32" height="32" rx="2" fill="#0a0e17"/>
-                        <rect x="8" y="88" width="24" height="24" rx="2" fill="white"/>
-                        <rect x="16" y="96" width="8" height="8" rx="1" fill="#0a0e17"/>
-
-                        <!-- 数据点 -->
-                        <g fill="#0a0e17">
-                            <rect x="44" y="8" width="4" height="4" rx="1"/>
-                            <rect x="52" y="8" width="4" height="4" rx="1"/>
-                            <rect x="60" y="8" width="4" height="4" rx="1"/>
-                            <rect x="68" y="8" width="4" height="4" rx="1"/>
-                            <rect x="44" y="16" width="4" height="4" rx="1"/>
-                            <rect x="60" y="16" width="4" height="4" rx="1"/>
-                            <rect x="76" y="16" width="4" height="4" rx="1"/>
-                            <rect x="44" y="24" width="4" height="4" rx="1"/>
-                            <rect x="52" y="24" width="4" height="4" rx="1"/>
-                            <rect x="68" y="24" width="4" height="4" rx="1"/>
-                            <rect x="76" y="24" width="4" height="4" rx="1"/>
-                            <rect x="52" y="32" width="4" height="4" rx="1"/>
-                            <rect x="60" y="32" width="4" height="4" rx="1"/>
-                            <rect x="76" y="32" width="4" height="4" rx="1"/>
-                            <rect x="8" y="44" width="4" height="4" rx="1"/>
-                            <rect x="16" y="44" width="4" height="4" rx="1"/>
-                            <rect x="24" y="44" width="4" height="4" rx="1"/>
-                            <rect x="40" y="44" width="4" height="4" rx="1"/>
-                            <rect x="48" y="44" width="4" height="4" rx="1"/>
-                            <rect x="56" y="44" width="4" height="4" rx="1"/>
-                            <rect x="64" y="44" width="4" height="4" rx="1"/>
-                            <rect x="72" y="44" width="4" height="4" rx="1"/>
-                            <rect x="80" y="44" width="4" height="4" rx="1"/>
-                            <rect x="88" y="44" width="4" height="4" rx="1"/>
-                            <rect x="96" y="44" width="4" height="4" rx="1"/>
-                            <rect x="24" y="52" width="4" height="4" rx="1"/>
-                            <rect x="40" y="52" width="4" height="4" rx="1"/>
-                            <rect x="56" y="52" width="4" height="4" rx="1"/>
-                            <rect x="64" y="52" width="4" height="4" rx="1"/>
-                            <rect x="80" y="52" width="4" height="4" rx="1"/>
-                            <rect x="96" y="52" width="4" height="4" rx="1"/>
-                            <rect x="8" y="60" width="4" height="4" rx="1"/>
-                            <rect x="16" y="60" width="4" height="4" rx="1"/>
-                            <rect x="32" y="60" width="4" height="4" rx="1"/>
-                            <rect x="48" y="60" width="4" height="4" rx="1"/>
-                            <rect x="64" y="60" width="4" height="4" rx="1"/>
-                            <rect x="72" y="60" width="4" height="4" rx="1"/>
-                            <rect x="88" y="60" width="4" height="4" rx="1"/>
-                            <rect x="104" y="60" width="4" height="4" rx="1"/>
-                            <rect x="24" y="68" width="4" height="4" rx="1"/>
-                            <rect x="40" y="68" width="4" height="4" rx="1"/>
-                            <rect x="56" y="68" width="4" height="4" rx="1"/>
-                            <rect x="72" y="68" width="4" height="4" rx="1"/>
-                            <rect x="88" y="68" width="4" height="4" rx="1"/>
-                            <rect x="104" y="68" width="4" height="4" rx="1"/>
-                            <rect x="48" y="76" width="4" height="4" rx="1"/>
-                            <rect x="64" y="76" width="4" height="4" rx="1"/>
-                            <rect x="80" y="76" width="4" height="4" rx="1"/>
-                            <rect x="96" y="76" width="4" height="4" rx="1"/>
-                            <rect x="44" y="88" width="4" height="4" rx="1"/>
-                            <rect x="60" y="88" width="4" height="4" rx="1"/>
-                            <rect x="76" y="88" width="4" height="4" rx="1"/>
-                            <rect x="44" y="96" width="4" height="4" rx="1"/>
-                            <rect x="52" y="96" width="4" height="4" rx="1"/>
-                            <rect x="68" y="96" width="4" height="4" rx="1"/>
-                            <rect x="76" y="96" width="4" height="4" rx="1"/>
-                            <rect x="44" y="104" width="4" height="4" rx="1"/>
-                            <rect x="60" y="104" width="4" height="4" rx="1"/>
-                            <rect x="68" y="104" width="4" height="4" rx="1"/>
-                            <rect x="76" y="104" width="4" height="4" rx="1"/>
-                            <rect x="52" y="112" width="4" height="4" rx="1"/>
-                            <rect x="68" y="112" width="4" height="4" rx="1"/>
-                        </g>
-                    </svg>
-                    <div class="qr-label">扫码添加微信</div>
+            <div class="card-title">筛选条件</div>
+            <div class="criteria-grid">
+                <div class="criteria-item">
+                    <span class="icon">📈</span>
+                    <div><strong>多头排列</strong>：收盘价 &gt; SMA20 &gt; SMA60</div>
+                </div>
+                <div class="criteria-item">
+                    <span class="icon">🔥</span>
+                    <div><strong>放量突破</strong>：今日成交量 &gt; 5日均量 × 2</div>
+                </div>
+                <div class="criteria-item">
+                    <span class="icon">🎯</span>
+                    <div><strong>涨幅区间</strong>：3% &lt; 今日涨幅 &lt; 9.5%</div>
                 </div>
             </div>
         </div>
 
-        <!-- Footer -->
-        <div class="footer">© 2026 — Built with ❤️</div>
+        <!-- 输入区 -->
+        <div class="card">
+            <div class="card-title">股票代码</div>
+            <div class="input-row">
+                <textarea id="codeInput" placeholder="输入 A 股代码，用空格、逗号或换行分隔&#10;例如：600519 000001 002594 300750&#10;也可带后缀：600519.SS 000001.SZ 300750.SZ" autofocus></textarea>
+                <button class="btn-scan" id="btnScan" onclick="startScan()">
+                    ⚡ 开始扫描
+                    <span class="btn-shortcut">Ctrl + Enter</span>
+                </button>
+            </div>
+            <div class="hint">
+                支持格式：纯 6 位数字（<code>600519</code>）或带后缀（<code>600519.SS</code> / <code>000001.SZ</code>）。
+                沪市（6/9 开头）自动补 <code>.SS</code>，深市（0/2/3 开头）自动补 <code>.SZ</code>。
+            </div>
+        </div>
+
+        <!-- 结果区 -->
+        <div id="resultsSection" style="display: none;">
+
+            <!-- 统计 -->
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="value total" id="statScanned">-</div>
+                    <div class="label">扫描数量</div>
+                </div>
+                <div class="stat">
+                    <div class="value passed" id="statPassed">-</div>
+                    <div class="label">符合条件</div>
+                </div>
+                <div class="stat">
+                    <div class="value errors" id="statErrors">-</div>
+                    <div class="label">查询失败</div>
+                </div>
+            </div>
+
+            <!-- 信号列表 -->
+            <div class="card" id="signalsCard">
+                <div class="card-title">🎯 符合条件的股票</div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>代码</th>
+                                <th>简称</th>
+                                <th>最新价</th>
+                                <th>涨跌幅</th>
+                                <th>放量倍数</th>
+                                <th>SMA20</th>
+                                <th>SMA60</th>
+                                <th>数据日期</th>
+                            </tr>
+                        </thead>
+                        <tbody id="signalsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="noSignals" style="display:none;">
+                    <span class="icon">🔍</span>
+                    <p>没有符合条件的股票</p>
+                </div>
+            </div>
+
+            <!-- 错误列表 -->
+            <div class="card" id="errorsCard" style="display:none;">
+                <div class="card-title">⚠️ 查询失败</div>
+                <div class="error-list" id="errorsBody"></div>
+            </div>
+
+        </div>
 
     </div>
+
+    <div class="footer">数据来源：Yahoo Finance &nbsp;|&nbsp; 仅供参考，不构成投资建议</div>
+
+    <script>
+        const API_URL = '/api/radar';
+
+        // Ctrl+Enter 快捷键
+        document.getElementById('codeInput').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                startScan();
+            }
+        });
+
+        async function startScan() {
+            const input = document.getElementById('codeInput').value.trim();
+            if (!input) return;
+
+            // 解析代码：支持空格、逗号、换行分隔
+            const codes = input.split(/[\s,，\n]+/).filter(Boolean);
+
+            const btn = document.getElementById('btnScan');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> 扫描中...';
+
+            const resultsSection = document.getElementById('resultsSection');
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ codes })
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.detail || `HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                renderResults(data);
+                resultsSection.style.display = 'flex';
+                resultsSection.style.flexDirection = 'column';
+                resultsSection.style.gap = '24px';
+            } catch (err) {
+                alert('扫描失败：' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '⚡ 开始扫描<span class="btn-shortcut">Ctrl + Enter</span>';
+            }
+        }
+
+        function renderResults(data) {
+            // 统计数字
+            document.getElementById('statScanned').textContent = data.total_scanned;
+            document.getElementById('statPassed').textContent = data.passed;
+            document.getElementById('statErrors').textContent = data.errors.length;
+
+            // 信号表格
+            const tbody = document.getElementById('signalsBody');
+            const noSignals = document.getElementById('noSignals');
+
+            if (data.signals.length === 0) {
+                tbody.innerHTML = '';
+                noSignals.style.display = 'block';
+            } else {
+                noSignals.style.display = 'none';
+                tbody.innerHTML = data.signals.map(s => `
+                    <tr>
+                        <td class="code-cell">${esc(s.code)}</td>
+                        <td class="name-cell">${esc(s.name)}</td>
+                        <td>${s.latest_price.toFixed(2)}</td>
+                        <td class="${s.change_pct >= 0 ? 'positive' : 'negative'}">
+                            ${s.change_pct >= 0 ? '+' : ''}${s.change_pct.toFixed(2)}%
+                        </td>
+                        <td>${s.volume_ratio.toFixed(2)}x</td>
+                        <td>${s.sma20.toFixed(2)}</td>
+                        <td>${s.sma60.toFixed(2)}</td>
+                        <td>${esc(s.data_date)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 错误列表
+            const errorsCard = document.getElementById('errorsCard');
+            const errorsBody = document.getElementById('errorsBody');
+
+            if (data.errors.length === 0) {
+                errorsCard.style.display = 'none';
+            } else {
+                errorsCard.style.display = 'block';
+                errorsBody.innerHTML = data.errors.map(e => `
+                    <div class="error-item">
+                        <span class="err-code">${esc(e.code)}</span>
+                        <span class="err-reason">${esc(e.reason)}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function esc(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 页面加载时预填示例代码
+        document.getElementById('codeInput').value =
+            '600519 000001 002594 300750 600036 000858 601318 300059';
+    </script>
 </body>
 </html>
