@@ -5,14 +5,18 @@ A 股技术面选股雷达 - FastAPI 后端
 """
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from typing import List, Optional, Tuple
 
 import pandas as pd
 import yfinance as yf
 from fastapi import FastAPI, HTTPException
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+
+BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="A 股技术面选股雷达",
@@ -234,6 +238,14 @@ async def radar(body: RadarRequest):
     - 涨幅区间：3% < 今日涨幅 < 9.5%
     """
     return await run_in_threadpool(scan_codes, body.codes)
+
+
+@app.get("/", include_in_schema=False)
+async def index():
+    index_path = BASE_DIR / "index.html"
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail="index.html not found")
+    return FileResponse(index_path)
 
 
 @app.get("/health")
